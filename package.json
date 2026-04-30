@@ -1,0 +1,12 @@
+{
+  "name": "agrirentx",
+  "version": "1.0.0",
+  "scripts": {
+    "backend": "cd backend && node index.js",
+    "frontend": "cd frontend && npm run dev",
+    "start": "npx concurrently \"npm run backend\" \"npm run frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

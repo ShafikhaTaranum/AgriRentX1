@@ -1,0 +1,197 @@
+### Register User
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "John Farmer",
+  "email": "john@farm.com",
+  "password": "pass123",
+  "role": "owner"
+}
+
+### Login
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "john@farm.com",
+  "password": "pass123"
+}
+
+### Add Equipment (Replace YOUR_TOKEN_HERE with your JWT token)
+POST http://localhost:5000/api/equipment
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwicm9sZSI6Im93bmVyIiwiaWF0IjoxNzczMzEyODE3LCJleHAiOjE3NzMzOTkyMTd9.LkqNzItN2jE8Nq5VhjlJuo-9-Z5p6Ow_vXYL23IZu7I
+
+
+{
+  "owner_id": 1,
+  "name": "Tractor",
+  "type": "machinery",
+  "hourly_rate": 50,
+  "location": "Farm A",
+  "description": "Red tractor for plowing"
+}
+
+### Get All Equipment
+GET http://localhost:5000/api/equipment
+
+### Get One Equipment
+GET http://localhost:5000/api/equipment/1
+
+### Update Equipment
+PUT http://localhost:5000/api/equipment/1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwicm9sZSI6Im93bmVyIiwiaWF0IjoxNzczMzEyODE3LCJleHAiOjE3NzMzOTkyMTd9.LkqNzItN2jE8Nq5VhjlJuo-9-Z5p6Ow_vXYL23IZu7I
+
+{
+  "name": "Tractor Updated",
+  "type": "machinery",
+  "hourly_rate": 75,
+  "location": "Farm B",
+  "description": "Updated red tractor"
+}
+
+### Delete Equipment
+DELETE http://localhost:5000/api/equipment/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwicm9sZSI6Im93bmVyIiwiaWF0IjoxNzczMzEyODE3LCJleHAiOjE3NzMzOTkyMTd9.LkqNzItN2jE8Nq5VhjlJuo-9-Z5p6Ow_vXYL23IZu7I
+
+### Create Booking
+POST http://localhost:5000/api/bookings
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwicm9sZSI6Im93bmVyIiwiaWF0IjoxNzczMzEyODE3LCJleHAiOjE3NzMzOTkyMTd9.LkqNzItN2jE8Nq5VhjlJuo-9-Z5p6Ow_vXYL23IZu7I
+
+{
+  "equipment_id": 1,
+  "renter_id": 2,
+  "start_time": "2026-03-16 10:00",
+  "end_time": "2026-03-16 16:00",
+  "total_cost": 300
+}
+
+### Get All Bookings
+GET http://localhost:5000/api/bookings
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwicm9sZSI6Im93bmVyIiwiaWF0IjoxNzczMzEyODE3LCJleHAiOjE3NzMzOTkyMTd9.LkqNzItN2jE8Nq5VhjlJuo-9-Z5p6Ow_vXYL23IZu7I
+
+### Get One Booking
+GET http://localhost:5000/api/bookings/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwicm9sZSI6Im93bmVyIiwiaWF0IjoxNzczMzEyODE3LCJleHAiOjE3NzMzOTkyMTd9.LkqNzItN2jE8Nq5VhjlJuo-9-Z5p6Ow_vXYL23IZu7I
+
+
+### Update Booking Status
+PUT http://localhost:5000/api/bookings/1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwicm9sZSI6Im93bmVyIiwiaWF0IjoxNzczMzEyODE3LCJleHAiOjE3NzMzOTkyMTd9.LkqNzItN2jE8Nq5VhjlJuo-9-Z5p6Ow_vXYL23IZu7I
+
+{
+  "status": "confirmed"
+}
+
+### Delete Booking
+DELETE http://localhost:5000/api/bookings/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwicm9sZSI6Im93bmVyIiwiaWF0IjoxNzczMzEyODE3LCJleHAiOjE3NzMzOTkyMTd9.LkqNzItN2jE8Nq5VhjlJuo-9-Z5p6Ow_vXYL23IZu7I
+
+### Get User Bookings
+GET http://localhost:5000/api/bookings/user/1
+
+### List All Users
+GET http://localhost:5000/api/users
+
+### Health Check
+GET http://localhost:5000/
+
+### ============ REVIEWS & RATINGS ============
+
+### Get All Reviews for Equipment
+GET http://localhost:5000/api/reviews/equipment/1
+
+### Get Average Rating for Equipment
+GET http://localhost:5000/api/reviews/equipment/1/rating
+
+### Post a Review (Replace TOKEN with your JWT token)
+POST http://localhost:5000/api/reviews
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwicm9sZSI6Im93bmVyIiwiaWF0IjoxNzczMzEyODE3LCJleHAiOjE3NzMzOTkyMTd9.LkqNzItN2jE8Nq5VhjlJuo-9-Z5p6Ow_vXYL23IZu7I
+
+{
+  "equipment_id": 1,
+  "rating": 5,
+  "comment": "Excellent tractor! Very reliable and easy to use."
+}
+
+### Update a Review (Replace TOKEN and ID as needed)
+PUT http://localhost:5000/api/reviews/1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwicm9sZSI6Im93bmVyIiwiaWF0IjoxNzczMzEyODE3LCJleHAiOjE3NzMzOTkyMTd9.LkqNzItN2jE8Nq5VhjlJuo-9-Z5p6Ow_vXYL23IZu7I
+
+{
+  "rating": 4,
+  "comment": "Good equipment, minor maintenance issue."
+}
+
+### Delete a Review (Replace TOKEN and ID as needed)
+DELETE http://localhost:5000/api/reviews/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwicm9sZSI6Im93bmVyIiwiaWF0IjoxNzczMzEyODE3LCJleHAiOjE3NzMzOTkyMTd9.LkqNzItN2jE8Nq5VhjlJuo-9-Z5p6Ow_vXYL23IZu7I
+
+### ============ PAYMENTS (STRIPE) ============
+
+### Create Payment Intent
+POST http://localhost:5000/api/payments/create-intent
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwicm9sZSI6Im93bmVyIiwiaWF0IjoxNzczMzEyODE3LCJleHAiOjE3NzMzOTkyMTd9.LkqNzItN2jE8Nq5VhjlJuo-9-Z5p6Ow_vXYL23IZu7I
+
+{
+  "booking_id": 1,
+  "amount": 300
+}
+
+### Confirm Payment
+POST http://localhost:5000/api/payments/confirm
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwicm9sZSI6Im93bmVyIiwiaWF0IjoxNzczMzEyODE3LCJleHAiOjE3NzMzOTkyMTd9.LkqNzItN2jE8Nq5VhjlJuo-9-Z5p6Ow_vXYL23IZu7I
+
+{
+  "payment_intent_id": "pi_1234567890",
+  "booking_id": 1
+}
+
+### Get Payment History
+GET http://localhost:5000/api/payments/history
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwicm9sZSI6Im93bmVyIiwiaWF0IjoxNzczMzEyODE3LCJleHAiOjE3NzMzOTkyMTd9.LkqNzItN2jE8Nq5VhjlJuo-9-Z5p6Ow_vXYL23IZu7I
+
+### ============ IMAGE UPLOADS ============
+
+### Upload Equipment Image
+POST http://localhost:5000/api/equipment/1/upload-image
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwicm9sZSI6Im93bmVyIiwiaWF0IjoxNzczMzEyODE3LCJleHAiOjE3NzMzOTkyMTd9.LkqNzItN2jE8Nq5VhjlJuo-9-Z5p6Ow_vXYL23IZu7I
+
+< /path/to/your/image.jpg
+
+### ============ EMAIL NOTIFICATIONS ============
+
+### Send Booking Confirmation Email
+POST http://localhost:5000/api/notifications/booking-confirmation
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwicm9sZSI6Im93bmVyIiwiaWF0IjoxNzczMzEyODE3LCJleHAiOjE3NzMzOTkyMTd9.LkqNzItN2jE8Nq5VhjlJuo-9-Z5p6Ow_vXYL23IZu7I
+
+{
+  "user_email": "john@farm.com",
+  "booking_id": 1,
+  "equipment_name": "Tractor",
+  "start_time": "2026-03-15 10:00",
+  "end_time": "2026-03-15 16:00",
+  "total_cost": 300
+}
+
+### Send Review Notification to Owner
+POST http://localhost:5000/api/notifications/review-posted
+Content-Type: application/json
+Authorization: Bearer YOUR_TOKEN_HERE
+
+{
+  "owner_email": "owner@farm.com",
+  "equipment_name": "Tractor",
+  "reviewer_name": "John Farmer",
+  "rating": 5,
+  "comment": "Excellent equipment, very reliable!"
+}
